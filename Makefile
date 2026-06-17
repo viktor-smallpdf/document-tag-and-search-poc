@@ -2,7 +2,13 @@
 # Override on the command line, e.g.: make deps-up EDGE_MODEL=qwen3:4b
 EDGE_MODEL ?= qwen3.5:4b
 
-.PHONY: deps-up deps-down deps-logs
+OLLAMA_HOST ?= http://localhost:11434
+
+.PHONY: run deps-up deps-down deps-logs
+
+## run: run the POC against the configured Ollama server
+run:
+	OLLAMA_HOST=$(OLLAMA_HOST) EDGE_MODEL=$(EDGE_MODEL) go run ./cmd/poc
 
 ## deps-up: start external dependencies (PostgreSQL + pgvector, Ollama) and pull the edge model
 deps-up:
