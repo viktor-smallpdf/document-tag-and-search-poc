@@ -17,6 +17,8 @@ The tags are intended to power downstream search and filtering of documents.
 - **Language:** Go
 - **Build / task runner:** Make — common workflows (build, test, run, lint)
   are exposed as `make` targets.
+- **Local orchestration:** Docker Compose — external dependencies are defined
+  in `docker-compose.yml`.
 
 ### External dependencies
 
@@ -24,6 +26,16 @@ The tags are intended to power downstream search and filtering of documents.
   a small (≤ 4B parameter) model.
 - **PostgreSQL** with the **pgvector** extension, used for storing documents,
   their tags, and vector embeddings to support search.
+
+Both are defined as services in `docker-compose.yml`.
+
+### Make targets
+
+- `make deps-up` — start the external dependencies and pull the edge model.
+  The edge model is configured via the `EDGE_MODEL` variable (default
+  `qwen3.5:4b`); override it with `make deps-up EDGE_MODEL=<model>`.
+- `make deps-down` — stop the external dependencies.
+- `make deps-logs` — follow the dependency logs.
 
 ## Working in this repo
 
